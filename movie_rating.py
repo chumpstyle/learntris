@@ -42,15 +42,18 @@ def print_table(rows: list[dict], columns: list[tuple[str, str]]) -> None:
 
 
 def main():
-    title = input("Movie title: ").strip()
-    if not title:
-        print("No title entered.")
-        sys.exit(1)
-
-    rating_str = input("Your rating (e.g. 8/10 or 4/5): ").strip()
-    if not rating_str:
-        print("No rating entered.")
-        sys.exit(1)
+    if len(sys.argv) == 3:
+        title = sys.argv[1].strip()
+        rating_str = sys.argv[2].strip()
+    else:
+        title = input("Movie title: ").strip()
+        if not title:
+            print("No title entered.")
+            sys.exit(1)
+        rating_str = input("Your rating (e.g. 8/10 or 4/5): ").strip()
+        if not rating_str:
+            print("No rating entered.")
+            sys.exit(1)
 
     print(f"Looking up '{title}' on OMDB...")
     data = fetch_movie(title)
